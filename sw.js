@@ -1,4 +1,4 @@
-const CACHE = 'patente-cards-v15';
+const CACHE = 'patente-cards-v16';
 const ASSETS = ['./', './index.html', './cards.json', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png', './logo.svg', './favicon-48.png'];
 

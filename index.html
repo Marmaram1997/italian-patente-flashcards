@@ -27,7 +27,8 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,Vazir
 html[dir=rtl] body{font-family:Vazirmatn,Inter,system-ui,sans-serif}
 button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--p500);outline-offset:2px}
-.wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(24px + env(safe-area-inset-bottom))}
+.wrap{max-width:720px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 16px calc(12px + env(safe-area-inset-bottom))}
+.top{margin-bottom:14px}
 .fa{font-family:Vazirmatn,sans-serif;direction:rtl;unicode-bidi:isolate}
 .it-t{font-family:Inter,sans-serif;direction:ltr;unicode-bidi:isolate}
 .i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
@@ -77,15 +78,19 @@ input:focus{outline:2px solid var(--p300);border-color:var(--p500)}
 .kpi b{display:block;font-size:20px;line-height:1.1;color:var(--p900)}
 .kpi span span{font-size:12.5px;color:var(--muted)}
 .sec{margin-bottom:12px}
-.secHead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.secHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.secHead #chDone{display:block;margin-top:2px}
+.secHead .textBtn{font-size:14px;white-space:nowrap}
 .secHead h2{margin:0;font-size:17px;font-weight:800;color:var(--p900)}
 .secHead span{font-size:13px;color:var(--muted)}
 .listP{padding:14px 18px}
 .syncLine{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;font-size:13.5px;color:var(--muted);margin:16px 0 4px;text-align:center}
 .syncLine .i{width:18px;height:18px}
 .linkInline{border:none;background:none;color:var(--p700);font-weight:700;font-size:13.5px;cursor:pointer;padding:6px 4px;text-decoration:underline;text-underline-offset:3px}
-.hero .primary{font-size:16px;padding:16px 14px;text-align:center;line-height:1.35}
-.hero .primary small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
+.hero .primary{font-size:16px;padding:16px 18px;text-align:center;line-height:1.35;display:flex;flex-direction:column;align-items:center;gap:2px}
+.hero .primary .lbl{font-size:12.5px;font-weight:600;opacity:.8;letter-spacing:.02em}
+.hero .primary .ttl{font-size:17px;font-weight:800}
+.hero .primary small{display:block;font-weight:500;font-size:13px;opacity:.85}
 .learned{display:flex;align-items:center;gap:12px;margin-top:2px}
 .learned b{font-size:15px;color:var(--p800)}
 .pbar{flex:1;height:8px;background:var(--p100);border-radius:8px;overflow:hidden}
@@ -94,7 +99,10 @@ input:focus{outline:2px solid var(--p300);border-color:var(--p500)}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
 .pgTitle{font-size:17px;margin-bottom:12px}
 
-.curCh{display:grid;gap:10px;margin-bottom:10px}
+.curCh{display:grid;gap:10px;margin-bottom:10px;width:100%;text-align:start;cursor:pointer;font:inherit;color:inherit}
+.curCh:hover{border-color:var(--p300)}
+.curTop{display:flex;align-items:center;justify-content:space-between;color:var(--p700)}
+.curCh .learned{display:flex}
 .curLbl{font-size:12px;font-weight:700;color:var(--p700);text-transform:uppercase;letter-spacing:.04em}
 html[dir=rtl] .curLbl{text-transform:none;letter-spacing:0}
 .curHead{display:flex;align-items:center;gap:10px;min-width:0}
@@ -106,7 +114,7 @@ html[dir=ltr] .curHead .fa{text-align:left}
 html[dir=rtl] .curHead .it-t{text-align:right}
 .curCh .learned b{font-size:14px}
 .curCh .pbar{background:var(--p100)}
-.curCh .btn{min-height:46px;padding:11px}
+
 
 .chToggle{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;border:none;background:none;cursor:pointer;padding:0;text-align:start}
 .chSum{display:block;font-size:13px;color:var(--muted)}
@@ -177,7 +185,8 @@ html[dir=rtl] .chapBtn .names .it-t{text-align:right}
 .actions .nav{border-radius:14px;border:1px solid var(--line);background:#fff;color:var(--p800);cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:center}.actions .nav .i{width:22px;height:22px}
 .i.sm{width:16px;height:16px}.heart-i{color:var(--heart)}.set[aria-selected=true] .heart-i{fill:var(--heart)}
 .actions .wide{grid-column:2/4}
-.actions .btn{min-height:52px}
+.actions .btn{min-height:52px;white-space:nowrap;padding:12px 8px}
+@media (max-width:400px){.actions{grid-template-columns:44px 1fr 1fr 44px;gap:6px}.actions .btn{font-size:14.5px}}
 .actions.review{grid-template-columns:1fr 1fr}
 .actions.review .nav{display:none}
 .actions.review .wide{grid-column:1/3}
@@ -258,18 +267,17 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
     </div>
   </header>
 
-  <nav class="views" role="tablist">
+  <nav class="views hide" role="tablist" aria-hidden="true">
     <button class="vtab" role="tab" id="tabDash" data-view="dash" aria-selected="true" aria-controls="dashView" data-t="dashboard"></button>
     <button class="vtab" role="tab" id="tabStudy" data-view="study" aria-selected="false" aria-controls="studyView" data-t="study"></button>
   </nav>
 
-  <section id="dashView" role="tabpanel" aria-labelledby="tabDash">
+  <section id="dashView">
     <h2 class="hello" id="hello"></h2>
     <div class="panel hero">
       <button class="btn primary" id="mainBtn"></button>
       <div class="learned"><b id="learnedTxt"></b><span class="pbar" aria-hidden="true"><i id="learnedBar"></i></span><span id="learnedPct"></span></div>
       <button class="btn again hide" id="reviewBtn"></button>
-      <button class="textBtn" id="chooseBtn"><span data-t="chooseChapter"></span><svg class="i flip" aria-hidden="true"><use href="#i-next"/></svg></button>
     </div>
     <div class="stats">
       <b id="kKnown" class="hide"></b>
@@ -277,25 +285,21 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
       <button class="kpi" data-go="wrong"><svg class="i" aria-hidden="true"><use href="#i-review"/></svg><span><b id="kWrong">0</b><span data-t="mistakes"></span></span></button>
     </div>
     <section class="sec" id="chPanel" aria-labelledby="chTitle">
-      <div class="secHead"><h2 id="chTitle" data-t="byChapter"></h2><span id="chDone"></span></div>
-      <div class="panel curCh" id="curCh">
-        <span class="curLbl" id="curLbl"></span>
-        <div class="curHead"><span class="cnum" id="curNum"></span><span class="names"><span class="it-t" id="curIt" lang="it"></span><span class="fa" id="curFa" lang="fa"></span></span></div>
-        <div class="learned"><b id="curTxt"></b><span class="pbar" aria-hidden="true"><i id="curBar"></i></span></div>
-        <button class="btn soft block" id="curBtn"></button>
+      <div class="secHead">
+        <div><h2 id="chTitle" data-t="byChapter"></h2><span id="chDone"></span></div>
+        <button class="textBtn" id="chooseBtn" aria-haspopup="dialog"><span data-t="allChapters"></span><svg class="i flip" aria-hidden="true"><use href="#i-next"/></svg></button>
       </div>
-      <div class="panel listP">
-        <button class="chToggle" id="chToggle" aria-expanded="false" aria-controls="chList">
-          <span><span class="h3" data-t="allChapters"></span><span class="chSum" id="chSum"></span></span>
-          <span class="chev"><svg class="i" aria-hidden="true"><use href="#i-down"/></svg></span>
-        </button>
-        <div class="chs hide" id="chList"></div>
-      </div>
+      <button class="panel curCh" id="curBtn">
+        <span class="curTop"><span class="curLbl" id="curLbl"></span><svg class="i flip" aria-hidden="true"><use href="#i-next"/></svg></span>
+        <span class="curHead"><span class="cnum" id="curNum"></span><span class="names"><span class="it-t" id="curIt" lang="it"></span><span class="fa" id="curFa" lang="fa"></span></span></span>
+        <span class="learned"><b id="curTxt"></b><span class="pbar" aria-hidden="true"><i id="curBar"></i></span></span>
+      </button>
+      <span id="chSum" class="hide"></span><div id="chList" class="hide"></div><span id="chToggle" class="hide"></span>
     </section>
     <p class="syncLine hide" id="syncCard"><svg class="i" aria-hidden="true"><use href="#i-sync"/></svg><span data-t="syncText"></span> <button class="linkInline" id="syncSignIn" data-t="signIn"></button></p>
   </section>
 
-  <section id="studyView" class="hide" role="tabpanel" aria-labelledby="tabStudy">
+  <section id="studyView" class="hide">
     <div id="regularHead">
       <div class="shead">
         <button class="toolBtn" id="backBtn"><svg class="i flip" aria-hidden="true"><use href="#i-back"/></svg><span class="sr" data-t="back"></span></button>
@@ -330,7 +334,6 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
           <div class="face front" id="front">
             <div class="badges" id="fBadges"></div>
             <div class="term it-t" id="term" lang="it"></div>
-            <div class="hint" aria-hidden="true" data-t="tapHint"></div>
           </div>
           <div class="face back" id="back" aria-hidden="true" inert>
             <div class="badges" id="bBadges"></div>
@@ -436,7 +439,7 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
       learned1:'1 card learned',learnedN:'{n} cards learned',learned0:'No cards learned yet',reviewN:'Review {n} cards',review1:'Review 1 card',
       syncText:'Keep your progress on all your devices.',signIn:'Sign in',learned:'Learned',yourProgress:'Your progress',learnedLow:'learned',ofCards:'of {n} cards learned',toLearn:'cards to learn',chDone:'chapters finished',chStarted:'chapters started',nextGoal:'Closest to finish',cardsLeft:'{n} cards left',ringLbl:'{p} of all cards learned',favorites:'Favorites',mistakes:'To review',
       byChapter:'Progress by chapter',chSum:'{c} chapters · tap to see all',chapterN:'Ch. {n}',all:'All',shuffle:'Shuffle',list:'List',search:'Search an Italian or Persian word…',
-      tapHint:'Tap the card or press “Show meaning”',showMeaning:'Show meaning',reviewAgain:'Review again',iKnew:'I knew it',previous:'Previous card',xOfY:'{a} / {b}',curLbl:'Current chapter',startHere:'Start here',curTxt:'{x} cards learned',curCont:'Continue this chapter',curStart:'Start this chapter',chDoneLine:'Chapters finished: {x}',chDoneShort:'{x} finished',allChapters:'All chapters',back:'Back to dashboard',nextCard:'Next card',
+      tapHint:'Tap the card or press “Show meaning”',showMeaning:'Show meaning',reviewAgain:'Review again',iKnew:'I knew it',previous:'Previous card',xOfY:'{a} / {b}',curLbl:'Current chapter',startHere:'Start here',curTxt:'{x} cards learned',curCont:'Continue this chapter',curStart:'Start this chapter',chDoneLine:'Chapters finished: {x}',chDoneShort:'{x} chapters finished',allChapters:'All chapters',continueTo:'Continue',back:'Back to dashboard',nextCard:'Next card',
       keys:'Space = show meaning · K = I knew it · R = review again · ← / → = previous / next · F = favorite',example:'Example',needsReview:'Example under review',
       favorite:'Favorite',favAdded:'Added to favorites',favRemoved:'Removed from favorites',againToast:'It will come back for review',
       knewPending:'✓ This card will come back in a later review',knewCleared:'✓ Removed from your review list',
@@ -455,7 +458,7 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
       learned1:'۱ کارت یاد گرفته‌اید',learnedN:'{n} کارت یاد گرفته‌اید',learned0:'هنوز کارتی یاد نگرفته‌اید',reviewN:'مرور {n} کارت',review1:'مرور ۱ کارت',
       syncText:'پیشرفت خود را در همه دستگاه‌ها داشته باشید.',signIn:'ورود',learned:'یادگرفته',yourProgress:'پیشرفت شما',learnedLow:'یاد گرفته',ofCards:'از {n} کارت یاد گرفته‌اید',toLearn:'کارت مانده',chDone:'فصل تمام شده',chStarted:'فصل شروع شده',nextGoal:'نزدیک‌ترین فصل به پایان',cardsLeft:'{n} کارت مانده',ringLbl:'{p} از همه کارت‌ها یاد گرفته شده',favorites:'علاقه‌مندی‌ها',mistakes:'برای مرور',
       byChapter:'پیشرفت در هر فصل',chSum:'{c} فصل · برای دیدن همه بزنید',chapterN:'فصل {n}',all:'همه',shuffle:'درهم',list:'فهرست',search:'جستجوی کلمه ایتالیایی یا فارسی…',
-      tapHint:'روی کارت بزنید یا «نمایش معنی» را بزنید',showMeaning:'نمایش معنی',reviewAgain:'دوباره مرور کنم',iKnew:'بلد بودم',previous:'کارت قبلی',xOfY:'{a} از {b}',curLbl:'فصل فعلی',startHere:'از اینجا شروع کنید',curTxt:'{x} کارت یاد گرفته‌اید',curCont:'ادامه این فصل',curStart:'شروع این فصل',chDoneLine:'فصل‌های تمام‌شده: {x}',chDoneShort:'{x} تمام شده',allChapters:'همه فصل‌ها',back:'بازگشت به داشبورد',nextCard:'کارت بعدی',
+      tapHint:'روی کارت بزنید یا «نمایش معنی» را بزنید',showMeaning:'نمایش معنی',reviewAgain:'دوباره مرور کنم',iKnew:'بلد بودم',previous:'کارت قبلی',xOfY:'{a} از {b}',curLbl:'فصل فعلی',startHere:'از اینجا شروع کنید',curTxt:'{x} کارت یاد گرفته‌اید',curCont:'ادامه این فصل',curStart:'شروع این فصل',chDoneLine:'فصل‌های تمام‌شده: {x}',chDoneShort:'{x} فصل تمام شده',allChapters:'همه فصل‌ها',continueTo:'ادامه',back:'بازگشت به داشبورد',nextCard:'کارت بعدی',
       keys:'فاصله = نمایش معنی · K = بلد بودم · R = دوباره مرور کنم · ← / → = قبلی / بعدی · F = علاقه‌مندی',example:'مثال',needsReview:'مثال در حال بازبینی',
       favorite:'علاقه‌مندی',favAdded:'به علاقه‌مندی‌ها اضافه شد',favRemoved:'از علاقه‌مندی‌ها حذف شد',againToast:'برای مرور دوباره برمی‌گردد',
       knewPending:'✓ این کارت در یکی از مرورهای بعدی برمی‌گردد.',knewCleared:'✓ از فهرست مرور حذف شد',
@@ -473,7 +476,7 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
   var lang='en',USER_ICON='<svg class="i" aria-hidden="true"><use href="#i-user"/></svg>';
   function t(k,v){var s=(T[lang]&&T[lang][k])||T.en[k]||k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x])});return s}
   function xy(a,b){return t('xOfY',{a:n2(a),b:n2(b)})}
-  function n2(n){return lang==='fa'?String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}):String(n)}
+  function n2(n){if(typeof n==='number'&&n>=1000)n=n.toLocaleString('en-US');return lang==='fa'?String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'[d]}).replace(/,/g,'٬'):String(n)}
   var $=function(id){return document.getElementById(id)};
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}}
@@ -582,12 +585,12 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
     mb.innerHTML='';
     if(p&&hasProgress){
       var deck=chDeck(p.ch),i=deck.findIndex(function(c){return c[0]===p.term});
-      var a=document.createElement('span');a.textContent=t('continueTo');
-      var nm=document.createElement('bdi');nm.className='it-t';nm.lang='it';nm.textContent=chName(p.ch);
+      var a=document.createElement('span');a.className='lbl';a.textContent=t('continueTo').trim();
+      var nm=document.createElement('span');nm.className='it-t ttl';nm.lang='it';nm.textContent=chName(p.ch);
       var sm=document.createElement('small');sm.textContent=t('cardOf',{i:n2(i+1),n:n2(deck.length)});
-      a.appendChild(nm);mb.append(a,sm);
+      mb.append(a,nm,sm);
     }else{
-      var b=document.createElement('span');b.textContent=t('startStudying');
+      var b=document.createElement('span');b.className='ttl';b.textContent=t('startStudying');
       var s2=document.createElement('small');s2.textContent=t('startSub',{n:n2(chDeck('1').length)});mb.append(b,s2);
     }
     var due=dueList().length,nr=Math.min(due,20);
@@ -602,7 +605,7 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
     $('curLbl').textContent=p?t('curLbl'):t('startHere');
     $('curNum').textContent=t('chapterN',{n:n2(cc)});$('curIt').textContent=chName(cc);$('curFa').textContent=CHFA[cc]||'';
     $('curTxt').textContent=t('curTxt',{x:xy(co.k,co.t)});$('curBar').style.width=(co.k?Math.max(2,co.k/co.t*100):0)+'%';
-    $('curBtn').textContent=p?t('curCont'):t('curStart');$('curBtn').dataset.ch=cc;
+    $('curBtn').dataset.ch=cc;$('curBtn').setAttribute('aria-label',(p?t('curCont'):t('curStart'))+': '+chName(cc));
     $('chList').innerHTML=h;$('chSum').textContent=t('chSum',{c:n2(Object.keys(per).length)});
   }
   function chRow(n,o,cur){
@@ -615,8 +618,7 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
   $('curBtn').onclick=function(){var c=this.dataset.ch,p=validPos();openChapter(c,p&&String(BYTERM[p.term][2])===c?p.term:null)};
   $('reviewBtn').onclick=startReview;
   $('syncSignIn').onclick=openWelcome;
-  $('chToggle').onclick=function(){var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);$('chList').classList.toggle('hide',!o)};
-  $('chList').onclick=function(e){var b=e.target.closest('.chr');if(!b)return;var p=validPos();openChapter(b.dataset.ch,p&&p.ch===b.dataset.ch?p.term:null)};
+    $('chList').onclick=function(e){var b=e.target.closest('.chr');if(!b)return;var p=validPos();openChapter(b.dataset.ch,p&&p.ch===b.dataset.ch?p.term:null)};
   document.querySelectorAll('.kpi').forEach(function(b){b.onclick=function(){var p=validPos();openChapter(p?p.ch:'1',b.dataset.go==='all'&&p?p.term:null,b.dataset.go)}});
 
   function openPicker(){
@@ -665,6 +667,7 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
     st.mode='regular';st.rq=[];
     st.ch=ch||'1';st.set=set||'all';$('q').value='';setSetUI();
     buildView(term);showView('study',fromPop);renderStudyHead();renderCard();renderList();
+    if(!$('studyView').contains(document.activeElement)&&$('showBtn').offsetParent)$('showBtn').focus({preventScroll:true});
   }
   function regularPos(){return st.mode==='regular'&&st.set==='all'&&!searching()&&!shuffled()}
   function savePos(){ // only the regular study position is remembered
@@ -710,8 +713,17 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
     var h=$('heart');h.classList.toggle('on',!!S.fav[w]);h.setAttribute('aria-pressed',S.fav[w]?'true':'false');h.setAttribute('aria-label',t('favorite')+': '+w);
     $('actions').classList.toggle('review',review);
     setFlip(false,true);
+    fitCard();
     savePos();
   }
+  function fitCard(){ // the card takes the room between the controls and the bottom buttons
+    if(!isStudy()||$('stage').classList.contains('hide'))return;
+    var top=$('stage').getBoundingClientRect().top+window.scrollY,act=$('actions').offsetHeight,
+        kb=$('cardView').querySelector('.kbd'),kh=kb&&kb.offsetParent?kb.offsetHeight+6:0;
+    var h=window.innerHeight-top-act-kh-28;
+    $('card').style.height=Math.max(240,Math.min(h,window.innerWidth>=700?460:560))+'px';
+  }
+  window.addEventListener('resize',fitCard);
   function setFlip(on,silent){
     st.revealed=on;$('card').classList.toggle('flipped',on);
     // only the visible face is exposed to assistive technology, so the answer stays hidden until reveal
@@ -747,7 +759,7 @@ label.sm{font-size:13px;font-weight:600;color:var(--p800);display:block;margin:6
 
   document.querySelectorAll('.set').forEach(function(x){x.onclick=function(){var keep=cur();st.set=x.dataset.set;setSetUI();
     buildView(st.set==='all'?(restoreTerm()||(keep&&keep[0])):null);renderCard();renderList()}});
-  $('toolBtn').onclick=function(){var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);$('tools').classList.toggle('hide',!o);if(o)$('q').focus()};
+  $('toolBtn').onclick=function(){var o=this.getAttribute('aria-expanded')!=='true';this.setAttribute('aria-expanded',o);$('tools').classList.toggle('hide',!o);fitCard();if(o)$('q').focus()};
   var tq;$('q').oninput=function(){clearTimeout(tq);tq=setTimeout(function(){buildView(searching()?null:restoreTerm());renderCard();renderList()},150)};
   $('shuffle').onclick=function(){var on=!shuffled();this.setAttribute('aria-pressed',on);buildView(on?null:restoreTerm());renderCard();renderList()};
   $('listMode').onclick=function(){st.list=!st.list;this.setAttribute('aria-pressed',st.list);renderCard();renderList()};
